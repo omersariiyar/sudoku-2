@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 
 from sudoku.generator import generate
 from sudoku.grid import UNITS, Grid
+from sudoku.solver import solve
 
 LIVES = 3
 
@@ -34,6 +35,13 @@ class Game:
         self.board[row][col] = value
         if value and (row, col) in self.conflicts():
             self.mistakes += 1
+
+    def reveal(self, row: int, col: int, value: int):
+        if not self.is_given(row, col):
+            self.board[row][col] = value
+
+    def solution(self) -> Grid:
+        return solve(self.board) or solve(self.puzzle)
 
     def conflicts(self) -> set[tuple[int, int]]:
         result = set()

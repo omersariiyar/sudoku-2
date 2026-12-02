@@ -7,8 +7,8 @@ Sudokuyu hep çok sevmişimdir, bu yüzden bir tane de kendim yapmak istedim. Bu
 Python 3.12 ya da daha yeni bir sürüm gerekiyor.
 
 ```bash
-git clone <depo-adresi>
-cd sudoku
+git clone https://github.com/omersariiyar/sudoku-2.git
+cd sudoku-2
 python -m venv .venv
 .venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
 pip install -e .
@@ -24,6 +24,8 @@ sudoku
 
 Üstteki **Kolay**, **Orta** ve **Zor** butonları o zorlukta yeni bir oyun başlatır. Kolay bulmacada 40, ortada 32, zorda 26 rakam hazır verilir.
 
+Takıldığında **İpucu** butonu rastgele bir boş hücreye doğru rakamı yazar. İpucu can götürmez. **Çöz** butonu ise bulmacanın geri kalanını hücre hücre doldurarak sona kadar çözer. Yanlış yazdığın rakamlar varsa onları da düzeltir.
+
 | Tuş | Ne yapar |
 |---|---|
 | Fareyle tıklama ya da ok tuşları | Hücre seçer |
@@ -38,9 +40,15 @@ Her oyuna üç canla başlarsın. Aynı satırda, sütunda ya da kutuda zaten bu
 
 Program önce kurallara uyan dolu bir tahtayla başlar. Bu tahtanın satırlarını kendi üçlü grupları içinde, üçlü grupları da kendi aralarında karıştırır. Aynısını sütunlara da uygular, en son rakamları birbirleriyle yer değiştirir. Bu işlemlerin hiçbiri sudoku kurallarını bozmadığı için sonuç her seferinde geçerli ama farklı bir tahta olur. Ardından zorluğa göre rastgele hücreleri boşaltır.
 
+## Çözüm nasıl bulunuyor?
+
+İpucu ve Çöz butonları aynı çözücüyü kullanır. Çözücü geri izleme (backtracking) yöntemiyle çalışır. Her adımda boş hücrelerin hangi rakamları alabileceğini hesaplar ve en az seçeneği olan hücreden başlar. O hücreye uygun rakamları sırayla dener. Bir yerde hiçbir rakam uymazsa son denemeyi geri alıp bir önceki hücreye döner.
+
+Çözücü önce senin yazdığın rakamları da hesaba katarak tahtayı çözmeye çalışır. Böylece verdiği ipucu senin doğru hamlelerinle çelişmez. Yazdığın rakamlarla bulmaca çözülemiyorsa yalnızca hazır verilen rakamlardan yola çıkar.
+
 ## English
 
-A desktop sudoku game built with Tkinter. Every game starts with a freshly generated puzzle. Install with `pip install -e .` and run `sudoku`.
+A desktop sudoku game built with Tkinter. Every game starts with a freshly generated puzzle. A backtracking solver powers the hint and auto-solve buttons. Install with `pip install -e .` and run `sudoku`.
 
 ## Lisans
 

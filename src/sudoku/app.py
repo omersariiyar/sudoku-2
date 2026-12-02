@@ -1,4 +1,5 @@
 import ctypes
+import random
 import sys
 import time
 import tkinter as tk
@@ -24,6 +25,7 @@ COLORS = {
 
 MOVES = {"Up": (-1, 0), "Down": (1, 0), "Left": (0, -1), "Right": (0, 1)}
 DIGIT_KEYS = set("123456789")
+SOLVE_DELAY_MS = 25
 
 
 class App:
@@ -41,7 +43,11 @@ class App:
         bar = ttk.Frame(root, padding=(self.margin, self.margin, self.margin, 0))
         bar.pack(fill="x")
         for name in DIFFICULTIES:
-            ttk.Button(bar, text=name, command=lambda n=name: self.new_game(n)).pack(side="left")
+            button = ttk.Button(bar, text=name, width=6, command=lambda n=name: self.new_game(n))
+            button.pack(side="left")
+        hint = ttk.Button(bar, text="İpucu", width=6, command=self.hint)
+        hint.pack(side="left", padx=(self.margin, 0))
+        ttk.Button(bar, text="Çöz", width=6, command=self.auto_solve).pack(side="left")
         self.clock = ttk.Label(bar, font=("Arial", 14))
         self.clock.pack(side="right")
         self.box = round(14 * scale)
@@ -66,10 +72,14 @@ class App:
         self.canvas.bind("<Button-1>", self.on_click)
         root.bind("<Key>", self.on_key)
 
+        self.solving = None
         self.new_game("Orta")
         self.tick()
 
     def new_game(self, difficulty: str):
+        if self.solving:
+            self.root.after_cancel(self.solving)
+            self.solving = None
         self.difficulty = difficulty
         self.game = Game.new(difficulty)
         self.selected = (0, 0)
@@ -110,6 +120,41 @@ class App:
             return
         self.game.place(row, col, value)
         self.draw()
+        self.check()
+
+    def hint(self):
+        if self.finished:
+            return
+        empty = [(r, c) for r in range(9) for c in range(9) if not self.game.board[r][c]]
+        if not empty:
+            return
+        row, col = random.choice(empty)
+        self.game.reveal(row, col, self.game.solution()[row][col])
+        self.selected = (row, col)
+        self.draw()
+        self.check()
+
+    def auto_solve(self):
+        if self.finished:
+            return
+        self.finished = True
+        solution = self.game.solution()
+        board = self.game.board
+        cells = [(r, c) for r in range(9) for c in range(9) if board[r][c] != solution[r][c]]
+        self.fill_next(iter(cells), solution)
+
+    def fill_next(self, cells, solution):
+        cell = next(cells, None)
+        if cell is None:
+            self.solving = None
+            return
+        row, col = cell
+        self.game.reveal(row, col, solution[row][col])
+        self.selected = cell
+        self.draw()
+        self.solving = self.root.after(SOLVE_DELAY_MS, self.fill_next, cells, solution)
+
+    def check(self):
         if not self.game.lives:
             self.finished = True
             messagebox.showinfo("Oyun bitti", "Canın kalmadı. Yeni bir oyun başlıyor.")
