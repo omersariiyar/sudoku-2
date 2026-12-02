@@ -1,6 +1,6 @@
-# Sudoku
+# Sudoku 2
 
-Sudokuyu hep çok sevmişimdir, bu yüzden bir tane de kendim yapmak istedim. Bu projeyi Tkinter ile yaptım. Her oyunda yeni bir bulmaca üretiyor. Dış bağımlılığı yok, Python'la birlikte gelen kütüphaneler yetiyor.
+Sudokuyu hep çok sevmişimdir, bu yüzden sudoku 2'yi kendim yapmak istedim. Bu projeyi Tkinter ile yaptım. Her oyunda yeni bir bulmaca üretiyor. Dış bağımlılığı yok, Python'la birlikte gelen kütüphaneler yetiyor.
 
 ## Kurulum
 
@@ -34,7 +34,7 @@ Takıldığında **İpucu** butonu rastgele bir boş hücreye doğru rakamı yaz
 
 Hazır verilen rakamlar siyah ve kalın, senin yazdıkların mavi görünür. Aynı satırda, sütunda ya da 3x3 kutuda tekrar eden rakamlar kırmızıya döner. Seçili hücrenin satırı, sütunu ve kutusu açık renkle, tahtadaki aynı rakamlar biraz daha koyu renkle işaretlenir. Sağ üstteki sayaç bulmacayı ne kadar sürede çözdüğünü gösterir.
 
-Her oyuna üç canla başlarsın. Aynı satırda, sütunda ya da kutuda zaten bulunan bir rakamı yazdığında bir canın gider. Üç canın da bitince oyun aynı zorlukta yeni bir bulmacayla yeniden başlar.
+Her oyuna üç canla başlarsın. Aynı satırda, sütunda ya da kutuda zaten bulunan bir rakamı yazdığında bir canın gider. Üç canın da bitince süpriz bir yılan çıkar ve seni kovalamaya başlar. Ok tuşlarıyla yönünü değiştirerek yılandan kaçarsın. Yılan her adımda biraz daha hızlanır ve zamanla uzar. Seni yakaladığında kaç saniye dayandığın gösterilir, ardından aynı zorlukta yeni bir bulmaca başlar.
 
 ## Bulmacalar nasıl üretiliyor?
 
